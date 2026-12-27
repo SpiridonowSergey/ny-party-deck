@@ -1,7 +1,7 @@
 /** Виды слайдов вечера. Новый вид нужно обработать в Slides.tsx. */
 export type Slide =
   | TitleSlide
-  | TocSlide
+  | IntroSlide
   | LettersSlide
   | QuizSlide
   | BrickSlide
@@ -17,11 +17,13 @@ export type TitleSlide = {
   subtitle: string
 }
 
-export type TocSlide = {
+export type IntroSlide = {
   id: string
-  kind: 'toc'
+  kind: 'intro'
   title: string
-  items: string[]
+  description: string
+  /** Короткая метка над названием, например «18+». */
+  badge?: string
 }
 
 export type LettersSlide = {

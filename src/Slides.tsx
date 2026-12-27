@@ -73,18 +73,12 @@ export function SlideView({ slide, state, remainingMs, remoteHref, dispatch }: S
           </p>
         </section>
       )
-    case 'toc':
+    case 'intro':
       return (
-        <section className="slide">
+        <section className="slide slide-intro">
+          {slide.badge ? <p className="badge-18">{slide.badge}</p> : <p className="intro-kicker">Конкурс</p>}
           <h1>{slide.title}</h1>
-          <ol className="toc">
-            {slide.items.map((item, index) => (
-              <li key={item}>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                {item}
-              </li>
-            ))}
-          </ol>
+          <p className="lead">{slide.description}</p>
         </section>
       )
     case 'letters':
