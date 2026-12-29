@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { EVENT, slideLabel, slides } from './data'
 import { Snowfall } from './Snowfall'
-import { formatClock, loadState, remainingNow } from './storage'
+import { formatClock, loadState, remainingNow, teamName } from './storage'
 import { askForState, sendCommand, subscribe } from './sync'
 import type { Command, PartyState } from './types'
 
@@ -94,8 +94,8 @@ export function Remote() {
       </label>
 
       <div className="remote-scores">
-        <RemoteScore team="a" label={EVENT.teamA} value={state.scoreA} send={send} />
-        <RemoteScore team="b" label={EVENT.teamB} value={state.scoreB} send={send} />
+        <RemoteScore team="a" label={teamName(state, 'a')} value={state.scoreA} send={send} />
+        <RemoteScore team="b" label={teamName(state, 'b')} value={state.scoreB} send={send} />
       </div>
     </div>
   )

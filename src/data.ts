@@ -1,4 +1,4 @@
-import type { PairCard, Slide } from './types'
+import type { PairCard, PartyCard, Slide } from './types'
 
 /**
  * Все тексты вечера. Меняйте этот файл — экраны подхватят правки после перезагрузки.
@@ -11,6 +11,20 @@ export const EVENT = {
   teamB: 'Команда Б',
   defaultSeconds: 60,
 }
+
+/** Семь букв, две бомбы и подарок. Поменяйте letter, если нужны другие буквы. */
+export const partyCards: PartyCard[] = [
+  { id: 'letter-s', kind: 'letter', letter: 'С' },
+  { id: 'letter-o', kind: 'letter', letter: 'О' },
+  { id: 'letter-k', kind: 'letter', letter: 'К' },
+  { id: 'letter-g', kind: 'letter', letter: 'Г' },
+  { id: 'letter-d', kind: 'letter', letter: 'Д' },
+  { id: 'letter-m', kind: 'letter', letter: 'М' },
+  { id: 'letter-z', kind: 'letter', letter: 'З' },
+  { id: 'bomb-1', kind: 'bomb', image: '' },
+  { id: 'bomb-2', kind: 'bomb', image: '' },
+  { id: 'gift-1', kind: 'gift', image: '' },
+]
 
 const pairs: PairCard[] = [
   { id: 'kirkorov', left: 'Киркоров', right: 'Шрек', image: '' },
@@ -52,25 +66,29 @@ export const slides: Slide[] = [
   {
     id: 'title',
     kind: 'title',
-    title: EVENT.title,
+    title: 'Новый год 2027',
     subtitle: 'Конкурсы, квиз и награждение. Листайте стрелками или откройте пульт на телефоне.',
   },
   {
-    id: 'intro-letters',
+    id: 'intro-cards',
     kind: 'intro',
-    title: '8 букв — 8 поздравлений',
-    description: 'Команды по очереди выбирают букву и произносят новогоднее поздравление, тост или пожелание на эту букву.',
+    title: '10 Карточек',
+    rules: [
+      'Команды по очереди открывают карточку. На ней буква, бомба или подарок. На букву отвечающий придумывает новогоднее поздравление или тост.',
+      'Повтор уже сказанного поздравления не засчитывается. Нажали на карточку — она открывается.',
+      'Очко получает команда, чьё поздравление принял зал. Кнопка «Сброс» закрывает все карточки снова.',
+    ],
   },
   {
-    id: 'letters',
-    kind: 'letters',
-    title: '8 букв — 8 поздравлений',
-    letters: ['С', 'Н', 'Г', 'Д', 'М', 'П', 'К', 'Р'],
+    id: 'cards',
+    kind: 'cards',
+    title: '10 Карточек',
     rules: [
-      'Команды по очереди выбирают букву и произносят новогоднее поздравление, тост или пожелание на эту букву.',
-      'Повтор уже сказанного поздравления не засчитывается. Нажали на букву — она закрепляется.',
-      'Очко получает команда, чьё поздравление принял зал. Кнопка «Сброс» открывает все буквы снова.',
+      'Нажмите карточку — она откроется.',
+      'На букву отвечающий придумывает новогоднее поздравление или тост. В колоде 7 букв, 2 бомбы и 1 подарок.',
+      'Кнопка «Сброс» закрывает карточки и перемешивает колоду снова.',
     ],
+    cards: partyCards,
   },
   {
     id: 'intro-quiz',
@@ -263,7 +281,7 @@ export function slideLabel(slide: Slide): string {
       return slide.title
     case 'intro':
       return slide.title
-    case 'letters':
+    case 'cards':
       return slide.title
     case 'quiz':
       return 'Квиз: Мемы 2026'

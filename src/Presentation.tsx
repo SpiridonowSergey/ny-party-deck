@@ -3,19 +3,9 @@ import { playEndChime, unlockAudio } from './audio'
 import { EVENT, slideLabel, slides } from './data'
 import { SlideView } from './Slides'
 import { Snowfall } from './Snowfall'
-import { applyCommand, formatClock, loadState, remainingNow, saveState } from './storage'
+import { applyCommand, formatClock, loadState, remainingNow, saveState, teamName } from './storage'
 import { publishState, subscribe } from './sync'
 import type { Command, PartyState } from './types'
-
-function remoteHref(): string {
-  const url = new URL(window.location.href)
-  url.search = ''
-  url.hash = ''
-  url.pathname = url.pathname.replace(/\/remote(?:\.html)?\/?$/, '/')
-  if (!url.pathname.endsWith('/')) url.pathname += '/'
-  url.searchParams.set('remote', '1')
-  return url.toString()
-}
 
 function isTypingTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false
@@ -57,6 +47,7 @@ export function Presentation() {
 
   useEffect(() => {
     document.title = EVENT.title
+    saveState(stateRef.current)
     publishState(stateRef.current)
     return subscribe({
       onCommand: (command) => {
@@ -163,7 +154,7 @@ export function Presentation() {
 
       <header className="topbar">
         <button type="button" className="btn" onClick={() => void toggleFullscreen()}>
-          {fullscreen ? 'Свернуть' : 'Fullscreen'}
+          {fullscreen ? 'Свернуть' : 'На весь экран'}
         </button>
         {showMiniTimer ? (
           <div className={`mini-timer${remainingMs <= 0 ? ' is-ended' : ''}`}>{formatClock(remainingMs)}</div>
@@ -171,19 +162,13 @@ export function Presentation() {
           <span />
         )}
         <div className="scores" aria-label="Счёт команд">
-          <ScoreChip team="a" label={EVENT.teamA} value={state.scoreA} dispatch={dispatch} />
-          <ScoreChip team="b" label={EVENT.teamB} value={state.scoreB} dispatch={dispatch} />
+          <ScoreChip team="a" label={teamName(state, 'a')} value={state.scoreA} dispatch={dispatch} />
+          <ScoreChip team="b" label={teamName(state, 'b')} value={state.scoreB} dispatch={dispatch} />
         </div>
       </header>
 
       <main className="slide-frame">
-        <SlideView
-          slide={slide}
-          state={state}
-          remainingMs={remainingMs}
-          remoteHref={remoteHref()}
-          dispatch={dispatch}
-        />
+        <SlideView slide={slide} state={state} remainingMs={remainingMs} dispatch={dispatch} />
       </main>
 
       <footer className="bottombar">

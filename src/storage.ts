@@ -1,5 +1,30 @@
-import { EVENT, slides } from './data'
-import type { Command, PartyState } from './types'
+import { EVENT, partyCards, slides } from './data'
+import type { Command, PartyState, TeamId } from './types'
+
+function partyCardIds(): string[] {
+  return partyCards.map((card) => card.id)
+}
+
+function shuffleIds(ids: string[]): string[] {
+  const next = [...ids]
+  for (let index = next.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(Math.random() * (index + 1))
+    const current = next[index]
+    next[index] = next[swap]
+    next[swap] = current
+  }
+  return next
+}
+
+function normalizeCardOrder(value: unknown): string[] {
+  const ids = partyCardIds()
+  if (!Array.isArray(value)) return shuffleIds(ids)
+  const unique = value.filter((item): item is string => typeof item === 'string')
+  if (unique.length !== ids.length) return shuffleIds(ids)
+  if (new Set(unique).size !== ids.length) return shuffleIds(ids)
+  if (ids.some((id) => !unique.includes(id))) return shuffleIds(ids)
+  return unique
+}
 
 export const STATE_KEY = 'ny2026-party-state'
 export const COMMAND_KEY = 'ny2026-party-command'
@@ -10,7 +35,10 @@ export function createInitialState(): PartyState {
     slide: 0,
     scoreA: 0,
     scoreB: 0,
-    pinnedLetters: [],
+    teamNameA: EVENT.teamA,
+    teamNameB: EVENT.teamB,
+    cardOrder: shuffleIds(partyCardIds()),
+    flippedCards: [],
     quizAnswers: {},
     revealed: [],
     usedWords: [],
@@ -38,6 +66,17 @@ function clampDuration(seconds: number): number {
   return Math.min(600, Math.max(5, Math.round(seconds)))
 }
 
+function clampTeamName(value: unknown, fallback: string): string {
+  if (typeof value !== 'string') return fallback
+  const trimmed = value.trim().replace(/\s+/g, ' ')
+  if (!trimmed) return fallback
+  return trimmed.slice(0, 32)
+}
+
+export function teamName(state: PartyState, team: TeamId): string {
+  return team === 'a' ? state.teamNameA : state.teamNameB
+}
+
 /** Достаёт сохранённое состояние и чинит битые поля. */
 export function loadState(): PartyState {
   const fallback = createInitialState()
@@ -56,7 +95,12 @@ export function loadState(): PartyState {
       slide: clampSlide(parsed.slide ?? 0),
       scoreA: clampScore(parsed.scoreA ?? 0),
       scoreB: clampScore(parsed.scoreB ?? 0),
-      pinnedLetters: Array.isArray(parsed.pinnedLetters) ? parsed.pinnedLetters : [],
+      teamNameA: clampTeamName(parsed.teamNameA, EVENT.teamA),
+      teamNameB: clampTeamName(parsed.teamNameB, EVENT.teamB),
+      cardOrder: normalizeCardOrder(parsed.cardOrder),
+      flippedCards: Array.isArray(parsed.flippedCards)
+        ? parsed.flippedCards.filter((id): id is string => typeof id === 'string' && partyCardIds().includes(id))
+        : [],
       quizAnswers: parsed.quizAnswers && typeof parsed.quizAnswers === 'object' ? parsed.quizAnswers : {},
       revealed: Array.isArray(parsed.revealed) ? parsed.revealed : [],
       usedWords: Array.isArray(parsed.usedWords) ? parsed.usedWords : [],
@@ -155,10 +199,13 @@ export function applyCommand(state: PartyState, command: Command, now = Date.now
     }
     case 'reset-scores':
       return { ...state, scoreA: 0, scoreB: 0 }
-    case 'pin-letter':
-      return { ...state, pinnedLetters: toggleInList(state.pinnedLetters, command.letter) }
-    case 'reset-letters':
-      return { ...state, pinnedLetters: [] }
+    case 'flip-card': {
+      if (!state.cardOrder.includes(command.cardId)) return state
+      if (state.flippedCards.includes(command.cardId)) return state
+      return { ...state, flippedCards: [...state.flippedCards, command.cardId] }
+    }
+    case 'reset-cards':
+      return { ...state, cardOrder: shuffleIds(partyCardIds()), flippedCards: [] }
     case 'quiz-pick': {
       if (state.quizAnswers[command.slideId] !== undefined) return state
       return {
@@ -170,6 +217,12 @@ export function applyCommand(state: PartyState, command: Command, now = Date.now
       return { ...state, flippedPairs: toggleInList(state.flippedPairs, command.pairId) }
     case 'reset-pairs':
       return { ...state, flippedPairs: [] }
+    case 'rename-teams':
+      return {
+        ...state,
+        teamNameA: clampTeamName(command.teamA, EVENT.teamA),
+        teamNameB: clampTeamName(command.teamB, EVENT.teamB),
+      }
     default: {
       const exhaustive: never = command
       return exhaustive

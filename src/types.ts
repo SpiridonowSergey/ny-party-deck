@@ -2,7 +2,7 @@
 export type Slide =
   | TitleSlide
   | IntroSlide
-  | LettersSlide
+  | CardsSlide
   | QuizSlide
   | BrickSlide
   | CupsSlide
@@ -21,17 +21,26 @@ export type IntroSlide = {
   id: string
   kind: 'intro'
   title: string
-  description: string
+  description?: string
+  /** Нумерованные правила на intro-слайде. */
+  rules?: string[]
   /** Короткая метка над названием, например «18+». */
   badge?: string
 }
 
-export type LettersSlide = {
+export type PartyCardKind = 'letter' | 'bomb' | 'gift'
+
+export type PartyCard =
+  | { id: string; kind: 'letter'; letter: string }
+  | { id: string; kind: 'bomb'; image: string }
+  | { id: string; kind: 'gift'; image: string }
+
+export type CardsSlide = {
   id: string
-  kind: 'letters'
+  kind: 'cards'
   title: string
   rules: string[]
-  letters: string[]
+  cards: PartyCard[]
 }
 
 export type QuizSlide = {
@@ -109,17 +118,21 @@ export type Command =
   | { type: 'reset-words' }
   | { type: 'score'; team: TeamId; delta: number }
   | { type: 'reset-scores' }
-  | { type: 'pin-letter'; letter: string }
-  | { type: 'reset-letters' }
+  | { type: 'flip-card'; cardId: string }
+  | { type: 'reset-cards' }
   | { type: 'quiz-pick'; slideId: string; option: number }
   | { type: 'flip-pair'; pairId: string }
   | { type: 'reset-pairs' }
+  | { type: 'rename-teams'; teamA: string; teamB: string }
 
 export type PartyState = {
   slide: number
   scoreA: number
   scoreB: number
-  pinnedLetters: string[]
+  teamNameA: string
+  teamNameB: string
+  cardOrder: string[]
+  flippedCards: string[]
   quizAnswers: Record<string, number>
   revealed: string[]
   usedWords: string[]

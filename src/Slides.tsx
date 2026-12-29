@@ -1,12 +1,12 @@
-import { EVENT, slides } from './data'
-import { formatClock } from './storage'
-import type { Command, PartyState, Slide } from './types'
+import { useLayoutEffect, useRef, useState, type FormEvent } from 'react'
+import { slides } from './data'
+import { formatClock, teamName } from './storage'
+import type { Command, PartyCard, PartyState, Slide } from './types'
 
 type SlideViewProps = {
   slide: Slide
   state: PartyState
   remainingMs: number
-  remoteHref: string
   dispatch: (command: Command) => void
 }
 
@@ -18,6 +18,74 @@ function Rules({ items }: { items: string[] }) {
       ))}
     </ol>
   )
+}
+
+function BombMark() {
+  return (
+    <svg className="luck-icon" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="30" cy="38" r="16" fill="none" stroke="currentColor" strokeWidth="3.2" />
+      <path d="M40 26c4-8 10-10 14-8" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" />
+      <path d="M52 14l4 3-5 2z" fill="currentColor" />
+      <path d="M24 34h12" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function GiftMark() {
+  return (
+    <svg className="luck-icon" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="12" y="28" width="40" height="24" rx="2" fill="none" stroke="currentColor" strokeWidth="3.2" />
+      <path d="M12 36h40M32 28v24" fill="none" stroke="currentColor" strokeWidth="3.2" />
+      <path
+        d="M32 28c-8-10-16-8-16-2 0 5 8 6 16 2 8 4 16 3 16-2 0-6-8-8-16 2z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3.2"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+function PartyCardFront({ card }: { card: PartyCard }) {
+  switch (card.kind) {
+    case 'letter':
+      return <span className="luck-letter">{card.letter}</span>
+    case 'bomb':
+      return (
+        <>
+          {card.image ? <img src={card.image} alt="" /> : <BombMark />}
+          <strong>Бомба</strong>
+        </>
+      )
+    case 'gift':
+      return (
+        <>
+          {card.image ? <img src={card.image} alt="" /> : <GiftMark />}
+          <strong>Подарок</strong>
+        </>
+      )
+    default: {
+      const exhaustive: never = card
+      return exhaustive
+    }
+  }
+}
+
+function cardLabel(card: PartyCard, open: boolean, number: number): string {
+  if (!open) return `Карточка ${number}`
+  switch (card.kind) {
+    case 'letter':
+      return `Карточка ${number}, буква ${card.letter}`
+    case 'bomb':
+      return `Карточка ${number}, бомба`
+    case 'gift':
+      return `Карточка ${number}, подарок`
+    default: {
+      const exhaustive: never = card
+      return exhaustive
+    }
+  }
 }
 
 function TimerPanel({
@@ -60,53 +128,155 @@ function TimerPanel({
   )
 }
 
-export function SlideView({ slide, state, remainingMs, remoteHref, dispatch }: SlideViewProps) {
+function TitleSlideView({
+  slide,
+  state,
+  dispatch,
+}: {
+  slide: Extract<Slide, { kind: 'title' }>
+  state: PartyState
+  dispatch: (command: Command) => void
+}) {
+  const [editing, setEditing] = useState(false)
+  const [nameA, setNameA] = useState(state.teamNameA)
+  const [nameB, setNameB] = useState(state.teamNameB)
+  const slideRef = useRef<HTMLElement>(null)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const actionsRef = useRef<HTMLDivElement>(null)
+
+  const startEdit = () => {
+    setNameA(state.teamNameA)
+    setNameB(state.teamNameB)
+    setEditing(true)
+  }
+
+  const save = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    dispatch({ type: 'rename-teams', teamA: nameA, teamB: nameB })
+    setEditing(false)
+  }
+
+  useLayoutEffect(() => {
+    const placeActions = () => {
+      const slideNode = slideRef.current
+      const titleNode = titleRef.current
+      const actionsNode = actionsRef.current
+      const bar = document.querySelector('.progress')
+      if (!slideNode || !titleNode || !actionsNode || !(bar instanceof HTMLElement)) return
+
+      const titleBottom = titleNode.getBoundingClientRect().bottom
+      const barTop = bar.getBoundingClientRect().top
+      const slideTop = slideNode.getBoundingClientRect().top
+      const gap = Math.max(12, (barTop - titleBottom - actionsNode.offsetHeight) / 2)
+      actionsNode.style.top = `${titleBottom - slideTop + gap}px`
+    }
+
+    placeActions()
+    window.addEventListener('resize', placeActions)
+    const observer = new ResizeObserver(placeActions)
+    if (actionsRef.current) observer.observe(actionsRef.current)
+    if (titleRef.current) observer.observe(titleRef.current)
+    return () => {
+      window.removeEventListener('resize', placeActions)
+      observer.disconnect()
+    }
+  }, [editing, slide.title])
+
+  return (
+    <section ref={slideRef} className="slide slide-title">
+      <h1 ref={titleRef}>{slide.title}</h1>
+      <div ref={actionsRef} className="title-actions">
+        {editing ? (
+          <form className="team-rename" onSubmit={save}>
+            <label>
+              Команда А
+              <input
+                value={nameA}
+                maxLength={32}
+                autoComplete="off"
+                autoFocus
+                onChange={(event) => setNameA(event.target.value)}
+              />
+            </label>
+            <label>
+              Команда Б
+              <input
+                value={nameB}
+                maxLength={32}
+                autoComplete="off"
+                onChange={(event) => setNameB(event.target.value)}
+              />
+            </label>
+            <div className="row-actions">
+              <button type="submit" className="btn btn-gold">
+                Сохранить
+              </button>
+              <button type="button" className="btn" onClick={() => setEditing(false)}>
+                Отмена
+              </button>
+            </div>
+          </form>
+        ) : (
+          <button type="button" className="btn btn-gold team-rename-open" onClick={startEdit}>
+            Назвать команды
+          </button>
+        )}
+      </div>
+    </section>
+  )
+}
+
+export function SlideView({ slide, state, remainingMs, dispatch }: SlideViewProps) {
   switch (slide.kind) {
     case 'title':
-      return (
-        <section className="slide slide-title">
-          <p className="year-mark">2026</p>
-          <h1>{slide.title}</h1>
-          <p className="lead">{slide.subtitle}</p>
-          <p className="remote-hint">
-            Пульт с телефона: <a href={remoteHref}>{remoteHref}</a>
-          </p>
-        </section>
-      )
+      return <TitleSlideView slide={slide} state={state} dispatch={dispatch} />
     case 'intro':
       return (
         <section className="slide slide-intro">
           {slide.badge ? <p className="badge-18">{slide.badge}</p> : <p className="intro-kicker">Конкурс</p>}
           <h1>{slide.title}</h1>
-          <p className="lead">{slide.description}</p>
+          {slide.rules && slide.rules.length > 0 ? <Rules items={slide.rules} /> : null}
+          {slide.description ? <p className="lead">{slide.description}</p> : null}
         </section>
       )
-    case 'letters':
+    case 'cards': {
+      const byId = new Map(slide.cards.map((card) => [card.id, card]))
+      const ordered = state.cardOrder
+        .map((id) => byId.get(id))
+        .filter((card): card is PartyCard => card !== undefined)
+      const deck = ordered.length === slide.cards.length ? ordered : slide.cards
       return (
-        <section className="slide">
+        <section className="slide slide-cards">
           <h1>{slide.title}</h1>
-          <Rules items={slide.rules} />
-          <div className="letters">
-            {slide.letters.map((letter) => {
-              const pinned = state.pinnedLetters.includes(letter)
+          <div className="luck-cards">
+            {deck.map((card, index) => {
+              const open = state.flippedCards.includes(card.id)
+              const number = index + 1
               return (
                 <button
-                  key={letter}
+                  key={card.id}
                   type="button"
-                  className={`letter${pinned ? ' is-pinned' : ''}`}
-                  aria-pressed={pinned}
-                  onClick={() => dispatch({ type: 'pin-letter', letter })}
+                  className={`luck-card luck-${card.kind}${open ? ' is-open' : ''}`}
+                  aria-pressed={open}
+                  aria-label={cardLabel(card, open, number)}
+                  onClick={() => dispatch({ type: 'flip-card', cardId: card.id })}
                 >
-                  {letter}
+                  <span className="luck-inner">
+                    <span className="luck-face luck-back">{number}</span>
+                    <span className="luck-face luck-front">
+                      <PartyCardFront card={card} />
+                    </span>
+                  </span>
                 </button>
               )
             })}
           </div>
-          <button type="button" className="btn" onClick={() => dispatch({ type: 'reset-letters' })}>
+          <button type="button" className="btn" onClick={() => dispatch({ type: 'reset-cards' })}>
             Сброс
           </button>
         </section>
       )
+    }
     case 'quiz': {
       const picked = state.quizAnswers[slide.id]
       const revealed = picked !== undefined || state.revealed.includes(slide.id)
@@ -237,19 +407,19 @@ export function SlideView({ slide, state, remainingMs, remoteHref, dispatch }: S
         state.scoreA === state.scoreB
           ? 'Ничья — нужен дополнительный конкурс или общая победа.'
           : state.scoreA > state.scoreB
-            ? `Побеждает ${EVENT.teamA}.`
-            : `Побеждает ${EVENT.teamB}.`
+            ? `Побеждает ${teamName(state, 'a')}.`
+            : `Побеждает ${teamName(state, 'b')}.`
       return (
         <section className="slide slide-final">
           <h1>{slide.title}</h1>
           <p className="lead">{slide.subtitle}</p>
           <div className="final-scores">
             <div>
-              <span>{EVENT.teamA}</span>
+              <span>{teamName(state, 'a')}</span>
               <strong>{state.scoreA}</strong>
             </div>
             <div>
-              <span>{EVENT.teamB}</span>
+              <span>{teamName(state, 'b')}</span>
               <strong>{state.scoreB}</strong>
             </div>
           </div>

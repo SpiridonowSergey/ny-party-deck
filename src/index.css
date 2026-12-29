@@ -118,6 +118,10 @@ a {
 .score span {
   color: var(--muted);
   font-size: 0.85rem;
+  max-width: 11rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .score strong {
@@ -195,26 +199,77 @@ a {
 
 .lead,
 .question,
-.muted,
-.remote-hint {
+.muted {
   color: var(--muted);
   font-size: clamp(1rem, 1.6vw, 1.35rem);
 }
 
-.year-mark {
-  margin: 8vh 0 0;
-  color: var(--gold);
-  letter-spacing: 0.42em;
-  font-size: clamp(1rem, 2vw, 1.4rem);
+.slide-title {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
 }
 
-.slide-title h1,
+.slide-title h1 {
+  margin: 0;
+  font-size: clamp(3.6rem, 11vw, 8.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
 .slide-intro h1 {
   font-size: clamp(2.4rem, 7vw, 5.6rem);
 }
 
+.title-actions {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(420px, calc(100% - 8px));
+  display: flex;
+  justify-content: center;
+}
+
+.team-rename-open {
+  margin-top: 0;
+}
+
+.team-rename {
+  width: 100%;
+  margin-top: 0;
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+
+.team-rename label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.team-rename input {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  background: var(--bg-raise);
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
+.team-rename .row-actions {
+  margin: 0.2rem 0 0;
+}
+
 .slide-intro {
-  padding-top: 10vh;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .intro-kicker {
@@ -226,14 +281,17 @@ a {
 }
 
 .slide-intro .lead {
-  width: min(760px, 100%);
+  width: min(980px, 100%);
   margin: 0.4rem auto 0;
   line-height: 1.45;
+  white-space: pre-line;
+  text-wrap: pretty;
 }
 
-.remote-hint {
-  margin-top: 2rem;
-  word-break: break-all;
+.slide-intro .rules {
+  width: min(860px, 100%);
+  margin-top: 1.8rem;
+  margin-bottom: 0;
 }
 
 .rules {
@@ -244,31 +302,6 @@ a {
   color: var(--muted);
   font-size: clamp(0.98rem, 1.5vw, 1.25rem);
   line-height: 1.45;
-}
-
-.letters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin: 1.2rem 0;
-}
-
-.letter {
-  width: clamp(64px, 8vw, 104px);
-  height: clamp(64px, 8vw, 104px);
-  border: 1px solid var(--line);
-  background: var(--bg-raise);
-  color: var(--ink);
-  font-size: clamp(1.8rem, 3vw, 2.8rem);
-  font-weight: 700;
-  box-shadow: var(--shadow);
-}
-
-.letter.is-pinned {
-  background: var(--red);
-  border-color: var(--red);
-  color: white;
 }
 
 .quiz-count,
@@ -487,6 +520,103 @@ a {
   object-fit: cover;
 }
 
+.slide-cards {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.luck-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin: 0.6rem 0 0.9rem;
+}
+
+.luck-card {
+  perspective: 900px;
+  height: clamp(118px, 18vh, 168px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.luck-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luck-card.is-open .luck-inner {
+  transform: rotateY(180deg);
+}
+
+.luck-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  backface-visibility: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg-raise);
+  box-shadow: var(--shadow);
+}
+
+.luck-back {
+  color: var(--gold);
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.luck-front {
+  transform: rotateY(180deg);
+  background: #1b2444;
+}
+
+.luck-letter {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.luck-bomb .luck-front {
+  background: #3a1520;
+  border-color: rgba(230, 57, 70, 0.7);
+  color: #ffd5d8;
+}
+
+.luck-gift .luck-front {
+  background: #2a2410;
+  border-color: rgba(241, 196, 15, 0.75);
+  color: var(--gold);
+}
+
+.luck-front strong {
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+}
+
+.luck-icon,
+.luck-front img {
+  width: clamp(36px, 5vw, 52px);
+  height: clamp(36px, 5vw, 52px);
+  object-fit: contain;
+}
+
+.luck-card:hover .luck-back {
+  border-color: var(--gold);
+}
+
 .final-scores {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -656,6 +786,14 @@ a {
     font-size: clamp(1.45rem, 7vw, 2.2rem);
   }
 
+  .slide-title {
+    min-height: 68dvh;
+  }
+
+  .slide-title h1 {
+    font-size: clamp(2.6rem, 14vw, 4.4rem);
+  }
+
   .rules,
   .question,
   .lead {
@@ -670,6 +808,10 @@ a {
 
   .pairs {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .luck-cards {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .slide-index {
@@ -687,7 +829,8 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .pairs {
+  .pairs,
+  .luck-cards {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -701,7 +844,8 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pair-inner {
+  .pair-inner,
+  .luck-inner {
     transition: none;
   }
 }
