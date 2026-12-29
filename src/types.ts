@@ -48,9 +48,17 @@ export type QuizSlide = {
   kind: 'quiz'
   title: string
   question: string
+  /** Крупная фраза по центру слайда. */
+  quote?: string
   options: [string, string, string, string]
   /** Индекс правильного варианта, с нуля. */
   correct: number
+  /** Путь к картинке, например /quiz/slide-12.jpg. */
+  image?: string
+  /** Две картинки рядом, например /quiz/slide-9-left.jpg и /quiz/slide-9-right.jpg. */
+  images?: [string, string]
+  /** Какая из двух картинок закрыта до ответа: 0 слева, 1 справа. */
+  covered?: 0 | 1
 }
 
 export type BrickSlide = {

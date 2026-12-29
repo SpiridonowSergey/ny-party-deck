@@ -47,6 +47,111 @@ function GiftMark() {
   )
 }
 
+function QuizPhoto({ src }: { src: string }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) {
+    return <div className="quiz-photo-fallback">Положите картинку в public{src}</div>
+  }
+  return <img className="quiz-photo" src={src} alt="" onError={() => setFailed(true)} />
+}
+
+function QuizPhotoSlot({
+  src,
+  covered,
+  onOpen,
+}: {
+  src: string
+  covered: boolean
+  onOpen: () => void
+}) {
+  return (
+    <div className="quiz-photo-slot">
+      <QuizPhoto src={src} />
+      {covered ? (
+        <button type="button" className="quiz-photo-cover" onClick={onOpen} aria-label="Открыть картинку">
+          ?
+        </button>
+      ) : null}
+    </div>
+  )
+}
+
+function QuizSlideView({
+  slide,
+  state,
+  dispatch,
+}: {
+  slide: Extract<Slide, { kind: 'quiz' }>
+  state: PartyState
+  dispatch: (command: Command) => void
+}) {
+  const [coverOpen, setCoverOpen] = useState(false)
+  const picked = state.quizAnswers[slide.id]
+  const revealed = picked !== undefined || state.revealed.includes(slide.id)
+  const questionNumber = slides.filter((item) => item.kind === 'quiz').findIndex((item) => item.id === slide.id) + 1
+  const questionTotal = slides.filter((item) => item.kind === 'quiz').length
+  const coveredIndex = slide.covered ?? 1
+  const pairOpen = coverOpen || revealed
+
+  return (
+    <section
+      className={`slide${slide.image || slide.images ? ' slide-quiz-photo' : ''}${slide.quote ? ' slide-quiz-quote' : ''}`}
+    >
+      <p className="quiz-count">
+        Вопрос {questionNumber} из {questionTotal}
+      </p>
+      <h1>{slide.title}</h1>
+      {slide.quote ? <p className="quiz-quote">{slide.quote}</p> : null}
+      {slide.images ? (
+        <div className="quiz-photos">
+          <QuizPhotoSlot
+            src={slide.images[0]}
+            covered={coveredIndex === 0 && !pairOpen}
+            onOpen={() => setCoverOpen(true)}
+          />
+          <QuizPhotoSlot
+            src={slide.images[1]}
+            covered={coveredIndex === 1 && !pairOpen}
+            onOpen={() => setCoverOpen(true)}
+          />
+        </div>
+      ) : slide.image ? (
+        <QuizPhoto key={slide.image} src={slide.image} />
+      ) : null}
+      <p className="question">{slide.question}</p>
+      <div className="options">
+        {slide.options.map((option, index) => {
+          const isCorrect = index === slide.correct
+          const isPicked = picked === index
+          let tone = ''
+          if (revealed && isCorrect) tone = ' is-correct'
+          else if (revealed && isPicked && !isCorrect) tone = ' is-wrong'
+          return (
+            <button
+              key={option}
+              type="button"
+              className={`option${tone}`}
+              disabled={picked !== undefined}
+              onClick={() => dispatch({ type: 'quiz-pick', slideId: slide.id, option: index })}
+            >
+              <span>{String.fromCharCode(65 + index)}</span>
+              {option}
+            </button>
+          )
+        })}
+      </div>
+      <div className="row-actions">
+        <button type="button" className="btn" onClick={() => dispatch({ type: 'reveal' })}>
+          Показать ответ
+        </button>
+        <button type="button" className="btn btn-gold" onClick={() => dispatch({ type: 'next' })}>
+          Дальше
+        </button>
+      </div>
+    </section>
+  )
+}
+
 function PartyCardFront({ card }: { card: PartyCard }) {
   switch (card.kind) {
     case 'letter':
@@ -282,50 +387,8 @@ export function SlideView({ slide, state, remainingMs, dispatch }: SlideViewProp
         </section>
       )
     }
-    case 'quiz': {
-      const picked = state.quizAnswers[slide.id]
-      const revealed = picked !== undefined || state.revealed.includes(slide.id)
-      const questionNumber = slides.filter((item) => item.kind === 'quiz').findIndex((item) => item.id === slide.id) + 1
-      const questionTotal = slides.filter((item) => item.kind === 'quiz').length
-      return (
-        <section className="slide">
-          <p className="quiz-count">
-            Вопрос {questionNumber} из {questionTotal}
-          </p>
-          <h1>{slide.title}</h1>
-          <p className="question">{slide.question}</p>
-          <div className="options">
-            {slide.options.map((option, index) => {
-              const isCorrect = index === slide.correct
-              const isPicked = picked === index
-              let tone = ''
-              if (revealed && isCorrect) tone = ' is-correct'
-              else if (revealed && isPicked && !isCorrect) tone = ' is-wrong'
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  className={`option${tone}`}
-                  disabled={picked !== undefined}
-                  onClick={() => dispatch({ type: 'quiz-pick', slideId: slide.id, option: index })}
-                >
-                  <span>{String.fromCharCode(65 + index)}</span>
-                  {option}
-                </button>
-              )
-            })}
-          </div>
-          <div className="row-actions">
-            <button type="button" className="btn" onClick={() => dispatch({ type: 'reveal' })}>
-              Показать ответ
-            </button>
-            <button type="button" className="btn btn-gold" onClick={() => dispatch({ type: 'next' })}>
-              Дальше
-            </button>
-          </div>
-        </section>
-      )
-    }
+    case 'quiz':
+      return <QuizSlideView key={slide.id} slide={slide} state={state} dispatch={dispatch} />
     case 'brick': {
       const open = state.revealed.includes(slide.id)
       return (
