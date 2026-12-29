@@ -392,7 +392,7 @@ export function SlideView({ slide, state, remainingMs, dispatch }: SlideViewProp
     case 'brick': {
       const open = state.revealed.includes(slide.id)
       return (
-        <section className="slide">
+        <section className="slide slide-brick">
           <h1>{slide.title}</h1>
           <p className="lead">{slide.hint}</p>
           <p className="cipher">{slide.encrypted}</p>
