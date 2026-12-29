@@ -152,7 +152,7 @@ export const slides: Slide[] = [
     kind: 'quiz',
     title: 'Квиз: Мемы 2026',
     question: 'Как ее зовут?',
-    image: '/quiz/slide-10.jpg',
+    image: '/quiz/slide-10.png',
     options: ['Графиня де Синяк', 'Баронесса де Синяк', 'Баронесса да Синяк', 'Игорь'],
     /** 0 Графиня де Синяк, 1 Баронесса де Синяк, 2 Баронесса да Синяк, 3 Игорь */
     correct: 1,
