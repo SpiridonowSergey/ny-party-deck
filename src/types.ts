@@ -31,7 +31,7 @@ export type IntroSlide = {
 export type PartyCardKind = 'letter' | 'bomb' | 'gift'
 
 export type PartyCard =
-  | { id: string; kind: 'letter'; letter: string }
+  | { id: string; kind: 'letter'; letter: string; caption: string }
   | { id: string; kind: 'bomb'; image: string }
   | { id: string; kind: 'gift'; image: string }
 

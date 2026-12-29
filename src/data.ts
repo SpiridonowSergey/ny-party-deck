@@ -12,15 +12,15 @@ export const EVENT = {
   defaultSeconds: 60,
 }
 
-/** Семь букв, две бомбы и подарок. Поменяйте letter, если нужны другие буквы. */
+/** Семь букв, две бомбы и подарок. Поменяйте letter и caption, если нужны другие задания. */
 export const partyCards: PartyCard[] = [
-  { id: 'letter-s', kind: 'letter', letter: 'С' },
-  { id: 'letter-o', kind: 'letter', letter: 'О' },
-  { id: 'letter-k', kind: 'letter', letter: 'К' },
-  { id: 'letter-g', kind: 'letter', letter: 'Г' },
-  { id: 'letter-d', kind: 'letter', letter: 'Д' },
-  { id: 'letter-m', kind: 'letter', letter: 'М' },
-  { id: 'letter-z', kind: 'letter', letter: 'З' },
+  { id: 'letter-s', kind: 'letter', letter: 'С', caption: 'Снегурочка' },
+  { id: 'letter-o', kind: 'letter', letter: 'О', caption: 'очко команде' },
+  { id: 'letter-k', kind: 'letter', letter: 'К', caption: 'Королева Снежная' },
+  { id: 'letter-g', kind: 'letter', letter: 'Г', caption: 'Григорий' },
+  { id: 'letter-d', kind: 'letter', letter: 'Д', caption: 'Дед мороз' },
+  { id: 'letter-m', kind: 'letter', letter: 'М', caption: 'Милфа' },
+  { id: 'letter-z', kind: 'letter', letter: 'З', caption: 'Заяц' },
   { id: 'bomb-1', kind: 'bomb', image: '' },
   { id: 'bomb-2', kind: 'bomb', image: '' },
   { id: 'gift-1', kind: 'gift', image: '' },

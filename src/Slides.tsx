@@ -50,7 +50,12 @@ function GiftMark() {
 function PartyCardFront({ card }: { card: PartyCard }) {
   switch (card.kind) {
     case 'letter':
-      return <span className="luck-letter">{card.letter}</span>
+      return (
+        <>
+          <span className="luck-letter">{card.letter}</span>
+          <span className="luck-caption">{card.caption}</span>
+        </>
+      )
     case 'bomb':
       return (
         <>
@@ -76,7 +81,7 @@ function cardLabel(card: PartyCard, open: boolean, number: number): string {
   if (!open) return `Карточка ${number}`
   switch (card.kind) {
     case 'letter':
-      return `Карточка ${number}, буква ${card.letter}`
+      return `Карточка ${number}, буква ${card.letter}, ${card.caption}`
     case 'bomb':
       return `Карточка ${number}, бомба`
     case 'gift':
