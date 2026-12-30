@@ -231,7 +231,6 @@ export const slides: Slide[] = [
     kind: 'cups',
     title: 'Перенос стаканчиков шариком',
     seconds: 60,
-    rules: ['А я буду считать'],
   },
   {
     id: 'intro-santa',

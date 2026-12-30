@@ -500,6 +500,28 @@ a {
   color: var(--gold);
 }
 
+.slide-cups {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide-cups h1 {
+  margin-bottom: clamp(2.6rem, 6vh, 4.2rem);
+}
+
+.slide-cups .timer-panel {
+  width: min(760px, 100%);
+  margin-top: 0;
+  padding: 22px 18px 18px;
+}
+
+.slide-cups .timer-clock {
+  font-size: clamp(5.8rem, 16vw, 10.5rem);
+}
+
 .timer-panel.is-running .timer-clock,
 .mini-timer {
   color: var(--green);

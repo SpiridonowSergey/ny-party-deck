@@ -74,7 +74,6 @@ export type CupsSlide = {
   id: string
   kind: 'cups'
   title: string
-  rules: string[]
   seconds: number
 }
 

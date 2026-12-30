@@ -405,9 +405,8 @@ export function SlideView({ slide, state, remainingMs, dispatch }: SlideViewProp
     }
     case 'cups':
       return (
-        <section className="slide">
+        <section className="slide slide-cups">
           <h1>{slide.title}</h1>
-          <Rules items={slide.rules} />
           <TimerPanel state={state} remainingMs={remainingMs} dispatch={dispatch} />
         </section>
       )
