@@ -233,8 +233,7 @@ export function applyCommand(state: PartyState, command: Command, now = Date.now
       return { ...state, scoreA: 0, scoreB: 0 }
     case 'flip-card': {
       if (!state.cardOrder.includes(command.cardId)) return state
-      if (state.flippedCards.includes(command.cardId)) return state
-      return { ...state, flippedCards: [...state.flippedCards, command.cardId] }
+      return { ...state, flippedCards: toggleInList(state.flippedCards, command.cardId) }
     }
     case 'reset-cards':
       return { ...state, cardOrder: shuffleIds(partyCardIds()), flippedCards: [] }
