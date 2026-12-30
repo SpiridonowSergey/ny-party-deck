@@ -444,24 +444,23 @@ export function SlideView({ slide, state, remainingMs, dispatch }: SlideViewProp
       return (
         <section className="slide slide-pairs">
           <h1>{slide.title}</h1>
-          <Rules items={slide.rules} />
           <div className="pairs">
-            {slide.pairs.map((pair) => {
+            {slide.pairs.map((pair, index) => {
               const open = state.flippedPairs.includes(pair.id)
+              const number = index + 1
               return (
                 <button
                   key={pair.id}
                   type="button"
                   className={`pair${open ? ' is-open' : ''}`}
                   aria-pressed={open}
+                  aria-label={open ? `Карточка ${number}` : `Карточка ${number}, закрыта`}
                   onClick={() => dispatch({ type: 'flip-pair', pairId: pair.id })}
                 >
                   <span className="pair-inner">
-                    <span className="pair-face pair-back">?</span>
+                    <span className="pair-face pair-back">{number}</span>
                     <span className="pair-face pair-front">
-                      {pair.image ? <img src={pair.image} alt="" /> : null}
-                      <strong>{pair.left}</strong>
-                      <em>{pair.right}</em>
+                      {pair.image ? <img src={pair.image} alt="" /> : <span>{number}</span>}
                     </span>
                   </span>
                 </button>

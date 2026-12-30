@@ -89,9 +89,7 @@ export type SantaSlide = {
 
 export type PairCard = {
   id: string
-  left: string
-  right: string
-  /** Путь к картинке, например /pairs/kirkorov.png. Пустая строка — текстовая заглушка. */
+  /** Путь к картинке, например /pairs/1.png. */
   image: string
 }
 
@@ -99,7 +97,6 @@ export type PairsSlide = {
   id: string
   kind: 'pairs'
   title: string
-  rules: string[]
   pairs: PairCard[]
 }
 

@@ -27,18 +27,18 @@ export const partyCards: PartyCard[] = [
 ]
 
 const pairs: PairCard[] = [
-  { id: 'kirkorov', left: 'Киркоров', right: 'Шрек', image: '' },
-  { id: 'pugacheva', left: 'Пугачёва', right: 'Баба-Яга', image: '' },
-  { id: 'morgenshtern', left: 'Моргенштерн', right: 'Карлсон', image: '' },
-  { id: 'meladze', left: 'Меладзе', right: 'Кот Матроскин', image: '' },
-  { id: 'shnurov', left: 'Шнуров', right: 'Винни-Пух', image: '' },
-  { id: 'buzova', left: 'Бузова', right: 'Ариэль', image: '' },
-  { id: 'bilan', left: 'Билан', right: 'Аладдин', image: '' },
-  { id: 'timati', left: 'Тимати', right: 'Тимон', image: '' },
-  { id: 'baskov', left: 'Басков', right: 'Олаф', image: '' },
-  { id: 'allegrova', left: 'Аллегрова', right: 'Малефисента', image: '' },
-  { id: 'lolita', left: 'Лолита', right: 'Фрекен Бок', image: '' },
-  { id: 'leps', left: 'Лепс', right: 'Волк из «Ну, погоди!»', image: '' },
+  { id: 'pair-1', image: '/pairs/1.png' },
+  { id: 'pair-2', image: '/pairs/2.png' },
+  { id: 'pair-3', image: '/pairs/3.png' },
+  { id: 'pair-4', image: '/pairs/4.png' },
+  { id: 'pair-5', image: '/pairs/5.png' },
+  { id: 'pair-6', image: '/pairs/6.png' },
+  { id: 'pair-7', image: '/pairs/7.png' },
+  { id: 'pair-8', image: '/pairs/8.png' },
+  { id: 'pair-9', image: '/pairs/9.png' },
+  { id: 'pair-10', image: '/pairs/10.png' },
+  { id: 'pair-11', image: '/pairs/11.png' },
+  { id: 'pair-12', image: '/pairs/12.png' },
 ]
 
 export const santaWords = [
@@ -108,7 +108,7 @@ export const slides: Slide[] = [
     image: '/quiz/slide-6.jpg',
     options: ['Можно - а почему?', 'Конечно - а зачем?', 'Можно - а зачем?', 'Конечно - а почему?'],
     /** 0 Можно - а почему?, 1 Конечно - а зачем?, 2 Можно - а зачем?, 3 Конечно - а почему? */
-    correct: 0,
+    correct: 2,
   },
   {
     id: 'quiz-3',
@@ -256,9 +256,6 @@ export const slides: Slide[] = [
     id: 'pairs',
     kind: 'pairs',
     title: 'Соединённые персонажи',
-    rules: [
-      'На карточке скрыта пара: звезда и сказочный персонаж.',
-    ],
     pairs,
   },
   {
