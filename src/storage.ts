@@ -124,6 +124,34 @@ function currentSlide(state: PartyState) {
   return slides[clampSlide(state.slide)]
 }
 
+function stopTimer(state: PartyState): PartyState {
+  return {
+    ...state,
+    running: false,
+    endsAt: null,
+    remainingMs: state.durationSec * 1000,
+  }
+}
+
+function startTimer(state: PartyState, seconds: number, now: number): PartyState {
+  const durationSec = clampDuration(seconds)
+  const remainingMs = durationSec * 1000
+  return {
+    ...state,
+    durationSec,
+    remainingMs,
+    running: true,
+    endsAt: now + remainingMs,
+  }
+}
+
+function changeSlide(state: PartyState, index: number): PartyState {
+  const current = currentSlide(state)
+  const next = { ...state, slide: clampSlide(index) }
+  if (current?.kind === 'santa') return stopTimer(next)
+  return next
+}
+
 function toggleInList(list: string[], value: string): string[] {
   return list.includes(value) ? list.filter((item) => item !== value) : [...list, value]
 }
@@ -132,11 +160,11 @@ function toggleInList(list: string[], value: string): string[] {
 export function applyCommand(state: PartyState, command: Command, now = Date.now()): PartyState {
   switch (command.type) {
     case 'next':
-      return { ...state, slide: clampSlide(state.slide + 1) }
+      return changeSlide(state, state.slide + 1)
     case 'prev':
-      return { ...state, slide: clampSlide(state.slide - 1) }
+      return changeSlide(state, state.slide - 1)
     case 'goto':
-      return { ...state, slide: clampSlide(command.index) }
+      return changeSlide(state, command.index)
     case 'timer-toggle': {
       if (state.running && state.endsAt !== null) {
         return {
@@ -183,14 +211,18 @@ export function applyCommand(state: PartyState, command: Command, now = Date.now
       const unused = slide.words.filter((word) => !state.usedWords.includes(word))
       if (unused.length === 0) return { ...state, currentWord: null }
       const word = unused[Math.floor(Math.random() * unused.length)]
-      return {
-        ...state,
-        currentWord: word,
-        usedWords: [...state.usedWords, word],
-      }
+      return startTimer(
+        {
+          ...state,
+          currentWord: word,
+          usedWords: [...state.usedWords, word],
+        },
+        slide.seconds,
+        now,
+      )
     }
     case 'reset-words':
-      return { ...state, usedWords: [], currentWord: null }
+      return stopTimer({ ...state, usedWords: [], currentWord: null })
     case 'score': {
       if (command.team === 'a') {
         return { ...state, scoreA: clampScore(state.scoreA + command.delta) }
@@ -232,7 +264,9 @@ export function applyCommand(state: PartyState, command: Command, now = Date.now
 
 /** Оставшееся время с учётом запущенного отсчёта. */
 export function remainingNow(state: PartyState, now = Date.now()): number {
-  if (state.running && state.endsAt !== null) return Math.max(0, state.endsAt - now)
+  if (state.running && state.endsAt !== null) {
+    return Math.min(state.durationSec * 1000, Math.max(0, state.endsAt - now))
+  }
   return Math.max(0, state.remainingMs)
 }
 

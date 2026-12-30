@@ -413,12 +413,17 @@ export function SlideView({ slide, state, remainingMs, dispatch }: SlideViewProp
     case 'santa': {
       const left = slide.words.length - state.usedWords.length
       return (
-        <section className="slide">
+        <section className="slide slide-santa">
           <p className="badge-18">{slide.badge}</p>
           <h1>{slide.title}</h1>
-          <Rules items={slide.rules} />
           <p className="santa-word">{state.currentWord ?? 'Нажмите «Случайное слово»'}</p>
           <p className="muted">Осталось слов: {Math.max(0, left)}</p>
+          <p
+            className={`santa-timer${remainingMs <= 0 ? ' is-ended' : ''}${state.running ? ' is-running' : ''}`}
+            aria-live="polite"
+          >
+            {formatClock(remainingMs)}
+          </p>
           <div className="row-actions">
             <button
               type="button"
@@ -432,7 +437,6 @@ export function SlideView({ slide, state, remainingMs, dispatch }: SlideViewProp
               Вернуть слова
             </button>
           </div>
-          <TimerPanel state={state} remainingMs={remainingMs} dispatch={dispatch} />
         </section>
       )
     }
