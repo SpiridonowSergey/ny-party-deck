@@ -9,6 +9,7 @@
   --green: #2ecc71;
   --line: rgba(241, 196, 15, 0.35);
   --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --slide-gap: clamp(1.25rem, 2.6vh, 1.85rem);
   font-family: system-ui, sans-serif;
   background: var(--bg);
   color: var(--ink);
@@ -190,7 +191,7 @@ a {
 }
 
 .slide h1 {
-  margin: 0.2rem 0 0.8rem;
+  margin: 0.2rem 0 var(--slide-gap);
   font-size: clamp(1.8rem, 4.4vw, 4.2rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -325,10 +326,38 @@ a {
   text-wrap: balance;
 }
 
+.slide-quiz-photo,
+.slide-quiz-quote {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide-quiz-photo .options,
+.slide-quiz-photo .row-actions,
+.slide-quiz-quote .options,
+.slide-quiz-quote .row-actions {
+  width: 100%;
+}
+
 .slide-quiz-photo h1,
 .slide-quiz-quote h1 {
-  margin-bottom: 0.45rem;
+  margin-bottom: var(--slide-gap);
   font-size: clamp(1.5rem, 3.4vw, 2.8rem);
+}
+
+.slide-quiz-photo .quiz-photo,
+.slide-quiz-photo .quiz-photo-fallback,
+.slide-quiz-photo .quiz-photos,
+.slide-quiz-quote .quiz-quote {
+  margin-bottom: 0;
+}
+
+.slide-quiz-photo .options,
+.slide-quiz-quote .options {
+  margin-top: 0;
 }
 
 .quiz-quote {
@@ -344,7 +373,7 @@ a {
 .quiz-photo-fallback {
   display: block;
   width: min(560px, 100%);
-  max-height: min(38vh, 340px);
+  max-height: min(34vh, 300px);
   margin: 0 auto 0.45rem;
   border: 1px solid var(--line);
   background: var(--bg-raise);
@@ -375,13 +404,13 @@ a {
 .quiz-photo-slot {
   position: relative;
   min-width: 0;
-  min-height: min(34vh, 300px);
+  min-height: min(30vh, 270px);
 }
 
 .quiz-photos .quiz-photo,
 .quiz-photos .quiz-photo-fallback {
   width: 100%;
-  height: min(34vh, 300px);
+  height: min(30vh, 270px);
   max-height: none;
   margin: 0;
 }
@@ -613,8 +642,9 @@ a {
   width: 100%;
 }
 
-.slide-pairs h1 {
-  margin-bottom: 1.1rem;
+.slide-pairs h1,
+.slide-cards h1 {
+  margin-bottom: var(--slide-gap);
 }
 
 .pairs {
@@ -694,7 +724,7 @@ a {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
   width: 100%;
-  margin: 0.6rem 0 0.9rem;
+  margin: 0 0 0.9rem;
 }
 
 .luck-card {
