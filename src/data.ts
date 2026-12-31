@@ -230,14 +230,12 @@ export const slides: Slide[] = [
     id: 'intro-santa',
     kind: 'intro',
     title: 'Дед Мороз на коленках',
-    badge: '18+',
     description: 'Выбираем дед мороза. Он садится на стул, поочереди к нему подходят ребята и объясняют что они хотят на НГ. Дед мороз отгадывает',
   },
   {
     id: 'santa',
     kind: 'santa',
     title: 'Дед Мороз на коленках',
-    badge: '18+',
     seconds: 30,
     words: santaWords,
     rules: [

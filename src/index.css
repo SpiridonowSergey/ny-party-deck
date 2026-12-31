@@ -310,19 +310,11 @@ a {
   line-height: 1.45;
 }
 
-.quiz-count,
-.badge-18 {
+.quiz-count {
   margin: 0;
   color: var(--gold);
   font-weight: 700;
   letter-spacing: 0.08em;
-}
-
-.badge-18 {
-  display: inline-block;
-  padding: 0.2rem 0.55rem;
-  border: 1px solid var(--red);
-  color: var(--red);
 }
 
 .question {
@@ -622,27 +614,37 @@ a {
 
 .slide-santa {
   min-height: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: clamp(0.35rem, 1.4vh, 0.9rem);
+  overflow: hidden;
+}
+
+.slide-santa h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4.2vw, 3.6rem);
 }
 
 .santa-word {
-  margin: 0.6rem 0 0.4rem;
-  font-size: clamp(2.8rem, 8vw, 6.2rem);
-  line-height: 1.1;
+  margin: 0;
+  max-width: 100%;
+  font-size: clamp(2.1rem, 6.2vw, 5.2rem);
+  line-height: 1.08;
   color: var(--gold);
   text-wrap: balance;
 }
 
 .slide-santa .muted {
-  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  margin: 0;
+  font-size: clamp(1.05rem, 1.8vw, 1.45rem);
 }
 
 .santa-timer {
-  margin: 0.2rem 0 0;
-  font-size: clamp(3.2rem, 8vw, 5.6rem);
+  margin: 0;
+  font-size: clamp(2.6rem, 7vw, 5rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
@@ -659,13 +661,13 @@ a {
 }
 
 .slide-santa .row-actions {
-  margin-top: 1.2rem;
+  margin: 0.35rem 0 0;
 }
 
 .slide-santa .row-actions .btn {
-  min-height: 4.5rem;
-  padding: 1rem 1.7rem;
-  font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+  min-height: 3.6rem;
+  padding: 0.75rem 1.4rem;
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
 }
 
 .slide-pairs {

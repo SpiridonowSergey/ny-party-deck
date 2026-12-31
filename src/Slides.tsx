@@ -343,7 +343,7 @@ export function SlideView({ slide, state, remainingMs, dispatch }: SlideViewProp
     case 'intro':
       return (
         <section className="slide slide-intro">
-          {slide.badge ? <p className="badge-18">{slide.badge}</p> : <p className="intro-kicker">Конкурс</p>}
+          <p className="intro-kicker">Конкурс</p>
           <h1>{slide.title}</h1>
           {slide.rules && slide.rules.length > 0 ? <Rules items={slide.rules} /> : null}
           {slide.description ? <p className="lead">{slide.description}</p> : null}
@@ -419,7 +419,6 @@ export function SlideView({ slide, state, remainingMs, dispatch }: SlideViewProp
       const left = slide.words.length - state.usedWords.length
       return (
         <section className="slide slide-santa">
-          <p className="badge-18">{slide.badge}</p>
           <h1>{slide.title}</h1>
           <p className="santa-word">{state.currentWord ?? 'Нажмите «Случайное слово»'}</p>
           <p className="muted">Осталось слов: {Math.max(0, left)}</p>

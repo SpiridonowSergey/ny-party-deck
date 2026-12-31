@@ -24,8 +24,6 @@ export type IntroSlide = {
   description?: string
   /** Нумерованные правила на intro-слайде. */
   rules?: string[]
-  /** Короткая метка над названием, например «18+». */
-  badge?: string
 }
 
 export type PartyCardKind = 'letter' | 'bomb' | 'gift'
@@ -81,7 +79,6 @@ export type SantaSlide = {
   id: string
   kind: 'santa'
   title: string
-  badge: string
   rules: string[]
   words: string[]
   seconds: number
