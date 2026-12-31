@@ -6,7 +6,7 @@ import type { PairCard, PartyCard, Slide } from './types'
  */
 
 export const EVENT = {
-  title: 'Новогодний корпоратив 2026',
+  title: 'Новый год  2027',
   teamA: 'Команда А',
   teamB: 'Команда Б',
   defaultSeconds: 60,
