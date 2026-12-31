@@ -206,6 +206,9 @@ export function applyCommand(state: PartyState, command: Command, now = Date.now
     case 'reveal': {
       const slide = currentSlide(state)
       if (!slide || (slide.kind !== 'brick' && slide.kind !== 'quiz')) return state
+      if (slide.kind === 'brick') {
+        return { ...state, revealed: toggleInList(state.revealed, slide.id) }
+      }
       if (state.revealed.includes(slide.id)) return state
       return { ...state, revealed: [...state.revealed, slide.id] }
     }

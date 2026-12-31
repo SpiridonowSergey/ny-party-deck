@@ -34,6 +34,7 @@ export function Remote() {
 
   const slide = slides[state.slide] ?? slides[0]
   const remainingMs = remainingNow(state, now)
+  const brickAnswerOpen = slide.kind === 'brick' && state.revealed.includes(slide.id)
 
   return (
     <div className="remote">
@@ -71,7 +72,7 @@ export function Remote() {
           Сброс таймера
         </button>
         <button type="button" className="btn btn-xl" onClick={() => send({ type: 'reveal' })}>
-          Показать ответ
+          {brickAnswerOpen ? 'Скрыть ответ' : 'Показать ответ'}
         </button>
         <button type="button" className="btn btn-xl" onClick={() => send({ type: 'random-word' })}>
           Случайное слово

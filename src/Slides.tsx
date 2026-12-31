@@ -403,7 +403,7 @@ export function SlideView({ slide, state, remainingMs, dispatch }: SlideViewProp
           <p className="cipher">{slide.encrypted}</p>
           <p className={`answer${open ? ' is-open' : ''}`}>{open ? slide.answer : 'Ответ скрыт'}</p>
           <button type="button" className="btn btn-gold" onClick={() => dispatch({ type: 'reveal' })}>
-            Показать ответ
+            {open ? 'Скрыть ответ' : 'Показать ответ'}
           </button>
         </section>
       )
