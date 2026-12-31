@@ -289,6 +289,10 @@ a {
   text-wrap: pretty;
 }
 
+.slide-intro .btn {
+  margin-top: var(--slide-gap);
+}
+
 .slide-intro .rules {
   width: min(860px, 100%);
   margin-top: 1.8rem;
@@ -358,6 +362,11 @@ a {
 .slide-quiz-photo .options,
 .slide-quiz-quote .options {
   margin-top: 0;
+}
+
+.slide-quiz-photo .question,
+.slide-quiz-quote .question {
+  margin: 0.5em 0;
 }
 
 .quiz-quote {

@@ -124,6 +124,10 @@ function currentSlide(state: PartyState) {
   return slides[clampSlide(state.slide)]
 }
 
+function quizSlideIds(): string[] {
+  return slides.filter((slide) => slide.kind === 'quiz').map((slide) => slide.id)
+}
+
 function stopTimer(state: PartyState): PartyState {
   return {
     ...state,
@@ -242,6 +246,14 @@ export function applyCommand(state: PartyState, command: Command, now = Date.now
       return {
         ...state,
         quizAnswers: { ...state.quizAnswers, [command.slideId]: command.option },
+      }
+    }
+    case 'reset-quiz': {
+      const quizIds = new Set(quizSlideIds())
+      return {
+        ...state,
+        quizAnswers: {},
+        revealed: state.revealed.filter((id) => !quizIds.has(id)),
       }
     }
     case 'flip-pair':

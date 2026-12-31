@@ -347,6 +347,11 @@ export function SlideView({ slide, state, remainingMs, dispatch }: SlideViewProp
           <h1>{slide.title}</h1>
           {slide.rules && slide.rules.length > 0 ? <Rules items={slide.rules} /> : null}
           {slide.description ? <p className="lead">{slide.description}</p> : null}
+          {slide.id === 'intro-quiz' ? (
+            <button type="button" className="btn" onClick={() => dispatch({ type: 'reset-quiz' })}>
+              Сбросить ответы
+            </button>
+          ) : null}
         </section>
       )
     case 'cards': {

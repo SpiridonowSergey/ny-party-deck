@@ -125,6 +125,7 @@ export type Command =
   | { type: 'flip-card'; cardId: string }
   | { type: 'reset-cards' }
   | { type: 'quiz-pick'; slideId: string; option: number }
+  | { type: 'reset-quiz' }
   | { type: 'flip-pair'; pairId: string }
   | { type: 'reset-pairs' }
   | { type: 'rename-teams'; teamA: string; teamB: string }
